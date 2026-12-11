@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پنل مدیریت | مازند فلزیاب</title><link rel="stylesheet" href="style.css"><style>
+body{background:#f7f6f3}.admin{max-width:900px;margin:35px auto}.panel{background:#fff;border:1px solid #e7e2d8;border-radius:12px;padding:22px;margin:15px 0}.field{display:grid;gap:6px;margin:12px 0}input,textarea,select{font:inherit;border:1px solid #ddd;border-radius:7px;padding:10px;width:100%;background:white}textarea{min-height:100px}button{cursor:pointer;font:inherit}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.danger{background:#fff;color:#b33;border:1px solid #d99}.hidden{display:none!important}.item{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #eee;padding:12px 0}.item:last-child{border:0}.msg{font-size:13px;color:#987332;white-space:pre-wrap}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.small{font-size:12px;color:#777}
+</style></head><body><div class="admin wrap">
+<div class="top"><div><b>پنل مدیریت مازند فلزیاب</b><div class="small">مدیریت محصولات و مطالب سایت</div></div><a href="index.html" class="btn ghost">مشاهده سایت</a></div>
+<section id="login" class="panel"><h2>ورود مدیر</h2><p class="small">با ایمیل و رمز عبوری که در Supabase ساخته‌اید وارد شوید.</p><form id="login-form"><div class="field"><label>ایمیل</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label>رمز عبور</label><input id="password" type="password" required autocomplete="current-password"></div><button class="btn">ورود به پنل</button></form><p id="login-msg" class="msg"></p></section>
+<div id="dashboard" class="hidden">
+<div class="panel"><div class="top"><h2>مدیریت محتوا</h2><button id="logout" class="btn ghost">خروج</button></div><p class="small">برای نمایش در سایت، وضعیت «منتشرشده» را فعال کنید.</p><div class="row"><button class="btn" data-kind="products">مدیریت محصولات</button><button class="btn ghost" data-kind="articles">مدیریت مطالب آموزشی</button></div></div>
+<div class="panel"><h3 id="form-title">افزودن محتوا</h3><form id="content-form"><input type="hidden" id="record-id"><input type="hidden" id="kind" value="products">
+<div class="field"><label>عنوان</label><input id="title" required maxlength="150"></div>
+<div class="field"><label>توضیحات</label><textarea id="description" required></textarea></div>
+<div class="field" id="price-wrap"><label>قیمت (اختیاری)</label><input id="price" placeholder="مثلاً برای استعلام تماس بگیرید"></div>
+<div class="field"><label>لینک تصویر (اختیاری)</label><input id="image" type="url" placeholder="https://..."></div>
+<div class="field"><label><input id="published" type="checkbox" checked style="width:auto"> منتشر شود</label></div>
+<div class="row"><button class="btn">ذخیره محتوا</button><button type="button" id="reset" class="btn ghost">پاک کردن فرم</button></div></form><p id="form-msg" class="msg"></p></div>
+<div class="panel"><h3 id="list-title">فهرست محصولات</h3><div id="items"></div><p id="list-msg" class="msg"></p></div>
+</div></div><script type="module" src="admin.js"></script></body></html>
