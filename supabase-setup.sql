@@ -38,3 +38,9 @@ create policy "admins delete articles" on public.articles for delete to authenti
 
 -- پس از ساخت حساب کاربری مدیر در Authentication > Users، شناسه UUID او را جایگزین کنید:
 -- insert into public.admin_users(user_id) values ('UUID-OF-YOUR-USER');
+-- اجازه بررسی عضویت مدیر، فقط برای حساب خودش
+create policy "admins can read own record"
+on public.admin_users
+for select
+to authenticated
+using (user_id = auth.uid());
